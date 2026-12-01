@@ -1,7 +1,7 @@
 // Construye Observatorio_Cuidado_Documento_Tecnico_v2.docx (v2.0 · 21 oct 2026). Copia del generador v1 con los cambios del 15 al 20 oct.
 // Observatorio de Datos para la Economía del Cuidado · LCDN 7.º semestre · UNRC · PP 26-2 · Equipo 3
-// Formato: el mismo de Observatorio_Cuidado_Guia_Tablero_v1.docx (portada a página completa, Arial, encabezados lila).
-// Ejecutar desde Documentos/documento_tecnico/:  node build_documento_tecnico.js  (requiere npm install docx)
+// Formato: el mismo de la guía del tablero (portada a página completa) (portada a página completa, Arial, encabezados lila).
+// Ejecutar desde Documentos/documento_tecnico/:  node build_documento_tecnico_v2.js  (requiere npm install docx)
 // El índice es un campo de Word: se llena al abrir (Word pide actualizar). La versión entregada lo trae ya lleno con LibreOffice.
 // Las figuras se generan de src/*.html con Playwright a 1400 px y escala 2 (f5 es una captura anotada de la página).
 // Los conteos (gráficas, bloques, archivos, bytes) se midieron sobre la carpeta local el 21 oct 2026; ver sección 9.

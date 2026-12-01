@@ -27,7 +27,6 @@ Análisis reproducible del Observatorio: notebooks A–D, scripts 19–21, resul
 | `etoe/` | Script ETOE 2020 | — | Sin ejecutar (faltan microdatos, 21 sept) |
 | `matrices/` | Inventario de fuentes, matrices y diccionario del Observatorio | — | Borradores sin doble revisión |
 | `reproduccion_colmex_2026-09-22/` | Reproducción del Cuadro 2.2 de Colmex | — | Ejecutado el 22 sept |
-| `oferta_demanda_v0_2026-09-14/` | Especificación previa al DENUE | — | Reemplazado por la sección 01; se conserva por historia |
 | `datos/` | Insumos. Microdatos ENASIC y zips grandes ignorados por git | — | Ver `FUENTE.txt` en cada subcarpeta cuando exista |
 
 **Lo que NO está en esta carpeta:**

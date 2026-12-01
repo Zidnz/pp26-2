@@ -2776,3 +2776,11 @@ Sin revisión de otra persona. Revisor: _[pendiente]_.
 ## 26 nov 2026 (11:10) — Se revierte la barra lateral separada; el pie va de borde a borde (pedido de Omar)
 
 `css/layout.css`: a Omar no le gustó la barra lateral separada de los bordes (entrada de las 11:05), así que se quitó ese bloque y la barra vuelve a estar pegada a los bordes, como antes. El pie de página deja de ser un bloque redondeado con margen: ahora ocupa todo el ancho de la columna de contenido, con el mismo fondo que la barra lateral (`--shell-2`) y sin esquinas redondeadas. Su contenido no cambia. Verificado con Playwright a 420 y 1500 px, sin errores de JavaScript.
+
+## 1 dic 2026 — Limpieza del repositorio (pedido de Omar)
+
+Se borraron del repositorio archivos superados o que ya no aplican; todos siguen en el historial de git:
+- `ESTADO_SINCRONIZACION.md` (estado de sept 2026; hablaba de notebooks 01–03 que ya se fusionaron en A–D y de un `.git` que ya existe).
+- `Analysis/oferta_demanda_v0_2026-09-14/` (especificación previa al DENUE, reemplazada por la sección 01).
+- `Documentos/Observatorio_Cuidado_Documento_Tecnico_v1.docx`, `Observatorio_Cuidado_Guia_Tablero_v1.docx` y `Documento_Maestro_Avance_Observatorio_del_Cuidado.docx` (sustituidos por las v2 del 21 oct), junto con `documento_tecnico/build_documento_tecnico.js` y `fig/portada.jpg`, que solo usaba la v1.
+Se actualizaron las referencias en `.gitignore`, `Analysis/README.md`, `Documentos/README.md` y los comentarios de los generadores. `Data/ref/` se conserva: la lee el notebook A.

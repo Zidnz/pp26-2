@@ -1,5 +1,5 @@
 // Piezas comunes de los documentos del segundo avance (Guía del tablero v2, Guía de la app v1, Documento maestro v2).
-// Mismo formato que Documentos/documento_tecnico/build_documento_tecnico.js (portada a página completa, Arial, encabezados lila).
+// Mismo formato que Documentos/documento_tecnico/build_documento_tecnico_v2.js (portada a página completa, Arial, encabezados lila).
 // Requiere: npm install docx
 const fs = require('fs');
 const path = require('path');

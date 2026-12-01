@@ -21,11 +21,8 @@ Regla del proyecto: el informe académico (argumentación e interpretación) viv
 | `Observatorio_Cuidado_Guia_Tablero_v2.docx` | 21 oct | Guía del tablero v2.0 (Observatorio del 20 oct) | Bitácora, 21 oct. Generador en `segundo_avance/`. Sin doble revisión |
 | `Observatorio_Cuidado_Documento_Tecnico_v2.docx` | 21 oct | Documento técnico v2.0, incluye `DW/` | Bitácora, 21 oct. Generador `documento_tecnico/build_documento_tecnico_v2.js`. Sin doble revisión |
 | `Mientras_Guia_App_v1.docx` | 21 oct | Guía de la app «Mientras» v1.0 | Bitácora, 21 oct. Generador en `segundo_avance/`. Sin doble revisión |
-| `Observatorio_Cuidado_Documento_Tecnico_v1.docx` | 14 oct | Documento técnico del Observatorio (28 págs). Se genera con `documento_tecnico/build_documento_tecnico.js` | Bitácora, 14 oct. Es anterior a los scripts 20 y 21, al DW y a DEC-OBJ-001: **desfasado en esas partes** |
-| `Observatorio_Cuidado_Guia_Tablero_v1.docx` | 10 oct | Guía del tablero v1.0 | **No tiene entrada propia en la bitácora** (solo se menciona el 14 oct). Generador en la carpeta: ninguno |
 | `Propuestas_programa_poblacion_objetivo_v0.2.docx` / `.pdf` | 6 oct | Opciones A, B y C del programa | Base de la elección de la opción C (bitácora, 5 oct) |
 | `Proyecto_Economia_del_Cuidado_Avance1_completo.pdf` | 2 oct | PDF del primer avance | **No tiene entrada en la bitácora** |
-| `Documento_Maestro_Avance_Observatorio_del_Cuidado.docx` | 25 sept | Documento de avance consolidado | Bitácora, 25 sept. Sin doble revisión |
 | `Observatorio_Cuidado_Hallazgos_y_Propuestas_v5.docx` | 25 sept | Hallazgos + sección de riesgos | Versión vigente de la serie (bitácora, 25 sept) |
 | `Observatorio_Cuidado_Insumo_Presentacion.docx` | 25 sept | Insumo para la presentación | Bitácora, 25 sept |
 | `Riesgos_Cuidado_Fraude_Interdiccion_Informe_Completo.docx`, `..._Insumo_Presentacion.docx` | 25 sept | Investigación de riesgos legales | — |
@@ -52,3 +49,4 @@ El proyecto de C++ de septiembre de 2015 (`main.cpp`, `main.o`, `Makefile.win`, 
 - 20 oct 2026: inventario de la carpeta, estado de cada documento y archivos ajenos.
 - 20 oct 2026 (11:35): se borró el proyecto C++ ajeno.
 - 2 nov 2026: se agregan el preregistro y el diagnóstico del 1 nov; se anota que hay versiones fuera de la carpeta.
+- 1 dic 2026: se borran del repositorio las versiones superadas `Observatorio_Cuidado_Documento_Tecnico_v1.docx` (y su generador `documento_tecnico/build_documento_tecnico.js` con `fig/portada.jpg`), `Observatorio_Cuidado_Guia_Tablero_v1.docx` y `Documento_Maestro_Avance_Observatorio_del_Cuidado.docx`. Las sustituyen las v2 del 21 oct. Siguen en el historial de git.

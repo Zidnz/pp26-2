@@ -1,6 +1,6 @@
 # .gitignore — Observatorio de Datos para la Economía del Cuidado (pp26-2)
 # Creado el 2026-09-22. Regla del proyecto: datos grandes o restringidos no se suben;
-# se versiona el procedimiento para reconstruirlos (ver ESTADO_SINCRONIZACION.md y Data/README_notebook01.md).
+# se versiona el procedimiento para reconstruirlos (ver Data/README_notebook01.md).
 # Nota: Git solo acepta comentarios en líneas propias, no al final de un patrón.
 
 # --- Datos crudos grandes (GitHub rechaza archivos > 100 MB) ---

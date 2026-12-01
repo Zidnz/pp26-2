@@ -61,7 +61,7 @@ Los microdatos (ENASIC, DENUE, Censo 2020 por AGEB, ENUT 2024) tienen que estar 
 
 1. **No existe `.git`** en `Downloads\pp26-2`. El remoto `Zidnz/Proyecto-Protot-pico-2026` es de MILPÍN y no debe usarse (bitácora, 22 sept). Mientras no haya git, no hay historial que respalde fechas ni versiones. Desde el 20 oct tampoco quedan los respaldos de `_to_delete/`: la bitácora es la única evidencia de las versiones anteriores.
 2. `.gitignore` no cubre `*.tgz` (`_obs_snapshot.tgz`, 7.5 MB). Decidir antes del primer commit.
-3. El Project de claude.ai está **desfasado** respecto a esta carpeta y **por encima de su límite de conocimiento**. Ver `ESTADO_SINCRONIZACION.md` (actualización del 20 oct).
+3. El Project de claude.ai está **desfasado** respecto a esta carpeta y **por encima de su límite de conocimiento**. Ver `ESTADO_SINCRONIZACION.md` (actualización del 20 oct; borrado el 1 dic 2026, sigue en el historial de git).
 
 ## Reglas que aplican a todo el repositorio
 - Toda cifra publicada se rastrea hasta un notebook o un archivo de resultados; nunca nace en Word ni en la presentación.
