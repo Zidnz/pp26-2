@@ -2784,3 +2784,4 @@ Se borraron del repositorio archivos superados o que ya no aplican; todos siguen
 - `Analysis/oferta_demanda_v0_2026-09-14/` (especificación previa al DENUE, reemplazada por la sección 01).
 - `Documentos/Observatorio_Cuidado_Documento_Tecnico_v1.docx`, `Observatorio_Cuidado_Guia_Tablero_v1.docx` y `Documento_Maestro_Avance_Observatorio_del_Cuidado.docx` (sustituidos por las v2 del 21 oct), junto con `documento_tecnico/build_documento_tecnico.js` y `fig/portada.jpg`, que solo usaba la v1.
 Se actualizaron las referencias en `.gitignore`, `Analysis/README.md`, `Documentos/README.md` y los comentarios de los generadores. `Data/ref/` se conserva: la lee el notebook A.
+- Además se borró `Documentos/estado-del-repositorio.md` (inventario del 2 nov, desfasado: decía que la carpeta no tenía `.git`) y su enlace en el `README.md` principal.

@@ -256,7 +256,6 @@ Estas reglas se hacen cumplir en código, no solo en el texto:
 ## Documentación
 
 - [`Documentos/bitacora-decisiones.md`](Documentos/bitacora-decisiones.md): decisiones y sus motivos (fuente canónica).
-- [`Documentos/estado-del-repositorio.md`](Documentos/estado-del-repositorio.md): inventario detallado carpeta por carpeta.
 - [`Analysis/README.md`](Analysis/README.md), [`DW/README.md`](DW/README.md), [`Backend/README.md`](Backend/README.md), [`Frontend/README.md`](Frontend/README.md), [`Frontend/observatorio/README.md`](Frontend/observatorio/README.md).
 
 ## Equipo
