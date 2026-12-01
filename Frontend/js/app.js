@@ -1813,13 +1813,14 @@
   /* ================= Render general ================= */
   function render() {
     plan = calcularPlan();
-    $('#brandline').textContent = `${CP.nombre} · ${CP.eslogan}`;
+    $('#brandline').innerHTML = `<b>${esc(CP.nombre)}</b><span>${esc(CP.eslogan)}</span>`;   // 1 dic 2026: marca arriba del título, eslogan en sans
     $$('.screen').forEach((s) => { s.hidden = s.id !== 'view-' + ui.view; });
     $$('#rolbar button').forEach((b) => { const on = b.dataset.rol === ui.rol; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $$('.tabbtn').forEach((t) => { t.hidden = t.dataset.rol !== ui.rol; });
     $$('.tabbtn').forEach((t) => { const on = t.dataset.view === ui.view; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
     $('#topTitle').textContent = TITULOS[ui.view];
-    $('#topTag').textContent = ui.view === 'seguimiento' ? { prog: 'programa · simulado', hoy: 'visitas · simulado', caso: 'datos simulados', mapa: 'territorio · simulado' }[ui.segSub] : 'datos simulados';   // 11 nov 2026: la etiqueta se ve en todos los roles
+    $('#topTag').textContent = 'Simulado';   // 1 dic 2026: aviso discreto; sigue visible en todos los roles
+    $('#topTag').title = 'Prototipo: todos los casos, montos y asignaciones son datos simulados';
     renderAjustes();
     if (ui.view === 'mia') renderMia();
     else if (ui.view === 'yo') renderYo();
