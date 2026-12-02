@@ -65,7 +65,7 @@
     const C = dep(deps), CP = C.CONFIG_PROGRAMA || {}, RV = C.relevo || {};
     const tareas = (s.tareas && s.tareas.length ? s.tareas : RV.TAREAS || []).join('; ');
     const horas = s.dentro
-      ? (s.horasMes ? `${s.horasMes} h al mes (≈ ${s.horasSemana} h por semana), estimadas con la bolsa actual` : 'Entra a la cola: las horas se asignan cuando la bolsa alcance')
+      ? (s.horasMes ? `${s.horasMes} h al mes (unas ${s.horasSemana} h por semana), estimadas con las horas disponibles hoy` : 'Entra a la cola: las horas se asignan cuando haya horas disponibles')
       : 'Sin horas este mes: la solicitud queda registrada (cuida menos de 40 h a la semana)';
     const resumen = [
       ['Partes', `${CP.operador || 'Operador de RedCare'} y quien cuida («${s.alias}»), folio ${s.folio || 'por asignar'}`],
@@ -105,7 +105,7 @@
     const dias = (r.dias || []).join(', ') || 'los que elijas';
     const u = L.umbral291C ? L.umbral291C(r.horasMax) : null;
     const imss = u
-      ? `IMSS completo el mes que tus ingresos netos lleguen a ${pesos(u.umbral)} (≈ ${Math.ceil(u.horasMesNecesarias)} h de relevo diurno). Con tus ${r.horasMax} h por semana serían ≈ ${pesos(u.ingreso)}${u.alcanza ? '' : ': no llegas, así que quedas como independiente con seguro de riesgos de trabajo mientras trabajas'}`
+      ? `IMSS completo el mes que tus ingresos netos lleguen a ${pesos(u.umbral)} (unas ${Math.ceil(u.horasMesNecesarias)} h de relevo diurno). Con tus ${r.horasMax} h por semana serían unos ${pesos(u.ingreso)}${u.alcanza ? '' : ': no llegas, así que quedas como independiente con seguro de riesgos de trabajo mientras trabajas'}`
       : 'IMSS según los ingresos del mes';
     const resumen = [
       ['Partes', `${CP.operador || 'Operador de RedCare'} (plataforma y patrón) y ${r.nombre || 'la persona de relevo'}`],

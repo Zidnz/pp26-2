@@ -67,7 +67,7 @@
   function nivel(p, cfg) {
     return p >= cfg.regla_horas ? 'dentro' : 'fuera';
   }
-  const NIVEL = { dentro: 'Dentro de la regla (≥ 40 h)', fuera: 'Fuera de la regla (< 40 h)' };
+  const NIVEL = { dentro: '40 h o más por semana', fuera: 'Menos de 40 h por semana' };
 
   /* ================= Reparto de horas ================= */
   /**
