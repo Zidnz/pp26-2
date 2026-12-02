@@ -2785,3 +2785,17 @@ Se borraron del repositorio archivos superados o que ya no aplican; todos siguen
 - `Documentos/Observatorio_Cuidado_Documento_Tecnico_v1.docx`, `Observatorio_Cuidado_Guia_Tablero_v1.docx` y `Documento_Maestro_Avance_Observatorio_del_Cuidado.docx` (sustituidos por las v2 del 21 oct), junto con `documento_tecnico/build_documento_tecnico.js` y `fig/portada.jpg`, que solo usaba la v1.
 Se actualizaron las referencias en `.gitignore`, `Analysis/README.md`, `Documentos/README.md` y los comentarios de los generadores. `Data/ref/` se conserva: la lee el notebook A.
 - Además se borró `Documentos/estado-del-repositorio.md` (inventario del 2 nov, desfasado: decía que la carpeta no tenía `.git`) y su enlace en el `README.md` principal.
+
+## 1 dic 2026 — Documento integral listo para la entrega del 7 dic (pedido de Omar)
+
+Se editó el archivo vigente `Documentos/Observatorio_RedCare_Documentacion_Integral.docx` (y su PDF), sin crear versiones nuevas. Cambios:
+- Portada y encabezado: el subtítulo pasa de «Documentación integral» a «Proyecto integrador»; se quitó la versión y la fecha («v1.2 · 24 nov 2026» → «Diciembre 2026»); el pie de página queda solo con el número de página.
+- Presupuesto del piloto: equipo a $20,000 al mes por persona (antes $10,000). Total de seis meses $1,294,341 (antes $1,096,341); $2,157 al mes por cuidadora; 3.3 % del presupuesto 2026 de «Ciudad que Cuida a Quien Cuida». Recuadro nuevo: incluir enfermería aumentaría los costos (no cuantificado).
+- Focalización: son siete familias de modelos, no ocho (`11_modelo_alternativas.csv`). Se agregó el resultado del objetivo secundario (salud física: logística +12.7 pp, IC 90 % 2.5 a 22.9), que el documento omitía.
+- Capítulo 02: columna «Dónde se comprueba» con capítulo, página y ruta del repo para cada requisito; la tabla de tratamiento se corrigió a 37 filas (32 datos + 5 transversales), como tiene el CSV.
+- Capítulo 10: infografía de la Alcaldía Azcapotzalco (figura 19) y análisis FODA, evidencias de Práctica Profesional I. Datos del programa «Mujeres Cuidadoras: Tú cuidas, Azcapo te cuida 2026» tomados de prensa que cita sus reglas de operación (Posta, 12 jun 2026; adn40, 22 jun 2025); la meta de beneficiarias 2026 no se encontró.
+- Capítulo 12 nuevo: conclusiones. Referencias pasa a ser el capítulo 13.
+- Anexo A: se quitaron cuatro diagramas que repetían figuras del cuerpo (arquitectura, ciclo de vida, casos de uso, despliegue) y se renumeró A1–A9. Anexo B nuevo: la matriz de tratamiento de datos.
+- La falta de doble revisión se declara en las conclusiones («Cifras revisadas por terceros»).
+
+Pendiente: que alguien del equipo que no escribió las cifras revise los capítulos 07, 09 y 10 antes del 7 dic; Daniel, dictamen jurídico.
