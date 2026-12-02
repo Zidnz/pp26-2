@@ -10,10 +10,10 @@
   <title>RedCare · Una red que cuida a quienes cuidan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-  <link rel="stylesheet" href="css/app.css?v=20261102">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Archivo:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css?v=20261203">
   <link rel="stylesheet" href="css/redcare.css?v=20261125">
-  <link rel="stylesheet" href="css/bento.css?v=20261201">
+  <link rel="stylesheet" href="css/bento.css?v=20261203b">
 </head>
 <body>
 <div class="app" id="app">
@@ -31,7 +31,6 @@
     <button type="button" data-rol="programa">Programa</button>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>RedCare ✦ Una red que cuida a quienes cuidan ✦ Horas de relevo ✦ Descansar también es cuidar ✦ </span><span>RedCare ✦ Una red que cuida a quienes cuidan ✦ Horas de relevo ✦ Descansar también es cuidar ✦ </span></div></div>
 
   <!-- ============ 0a. CUIDADORA: solo su solicitud ============ -->
   <section class="screen" id="view-mia" hidden><div class="pane" id="mia-body"></div></section>
@@ -139,11 +138,11 @@
     <div class="pane aj">
       <div id="aj-hero"></div>
 
-      <div class="aj-h"><h2>Palancas</h2><span>Mueve y mira el efecto</span></div>
+      <div class="aj-h"><h2>Ajustes del reparto</h2><span>Cambia un valor y mira el resultado</span></div>
 
       <div class="aj-lever">
-        <div class="aj-lv-top"><span class="aj-lv-tit">Bolsa de horas al mes</span><b class="aj-lv-val" id="cfg-bolsa-val"></b></div>
-        <input type="range" id="cfg-bolsa" min="50" max="3000" step="10" aria-label="Bolsa de horas al mes">
+        <div class="aj-lv-top"><span class="aj-lv-tit">Horas disponibles al mes</span><b class="aj-lv-val" id="cfg-bolsa-val"></b></div>
+        <input type="range" id="cfg-bolsa" min="50" max="3000" step="10" aria-label="Horas disponibles al mes">
         <div class="aj-presets" data-cfg="bolsaSim"></div>
         <div class="aj-imp" id="cfg-bolsa-imp"></div>
       </div>
@@ -478,15 +477,15 @@
 
 <script src="vendor/d3.min.js"></script>
 <script src="js/config.js?v=20261120"></script>
-<script src="js/prioridad.js?v=20261120"></script>
+<script src="js/prioridad.js?v=20261202"></script>
 <script src="js/huella.js?v=20261120"></script>
 <script src="js/data.js?v=20261126i"></script>
 <script src="js/legal.js?v=20261124g"></script>
 <script src="js/relevo.js?v=20261120"></script>
-<script src="js/contrato.js?v=20261126k"></script>
+<script src="js/contrato.js?v=20261202"></script>
 <script src="js/aviso.js?v=20261124m"></script>
 <script src="js/red.js?v=20261102"></script>
-<script src="js/app.js?v=20261201"></script>
+<script src="js/app.js?v=20261202c"></script>
 <script src="js/interaccion.js?v=20261105j"></script>
 </body>
 </html>

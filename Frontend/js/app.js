@@ -192,11 +192,11 @@
     else if (r) pie = `<span class="relv"><small>relevo</small>${quien(r.sexo, r.nombre)}</span>${marcas}${inc ? `<span class="badge alta">${inc} incidente${inc > 1 ? 's' : ''}</span>` : ''}`;
     else pie = `<span class="wait">${ESTADO[c.estado]}</span>`;
     return `<article class="card ccard s-${nv}${c.estado === 'cerrado' ? ' done' : ''}" data-action="ver-caso" data-id="${esc(c.id)}" tabindex="0" role="button" aria-label="Ver caso ${esc(c.folio)}">
-      <div class="chead"><span>Nivel ${PR.NIVEL[v.nivel]} · ${ESTADO[c.estado]}</span><span class="mono">${esc(c.folio)}</span></div>
-      <div class="cbig"><b class="mono">${hz.mes}<small>h</small></b><span>al mes · ≈ ${hz.sem} h/sem</span></div>
+      <div class="chead"><span>${PR.NIVEL[v.nivel]} · ${ESTADO[c.estado]}</span><span class="mono">${esc(c.folio)}</span></div>
+      <div class="cbig"><b class="mono">${hz.mes}<small>h</small></b><span>al mes · ${hz.sem ? 'unas ' + hz.sem + ' h por semana' : 'sin horas por ahora'}</span></div>
       <div class="crow"><i class="pdot" aria-hidden="true"></i>
         ${quien(c.cuidadora.sexo, c.cuidadora.alias)}<span class="arrow" aria-hidden="true">→</span>${quien(c.persona.sexo, c.persona.alias)}
-        <span class="badge pr ${nv}" title="Nivel ${PR.NIVEL[v.nivel]}">${pts(v.efectivo)}</span>
+        <span class="badge pr ${nv}" title="${PR.NIVEL[v.nivel]}">${pts(v.efectivo)}</span>
       </div>
       <div class="facts f-cuida"><span><b>${pts(v.efectivo)}</b> h/sem${v.extra ? ` (${pts(v.base)} + ${pts(v.extra)} espera)` : ''}</span><span>${esc(canalTxt(c))}</span><span>${esc(c.alcaldia)}</span></div>
       <div class="cfoot">${pie}</div>
@@ -235,11 +235,11 @@
       <div class="hero h-${nv}">
         <div class="hero-top"><span class="mono">${esc(c.folio)} · ${esc(c.alcaldia)}</span><span class="badge e-${c.estado}">${ESTADO[c.estado]}</span></div>
         <div class="hero-who">${quien(c.cuidadora.sexo, c.cuidadora.alias, 'cuida')}<span class="arrow">→</span>${quien(c.persona.sexo, c.persona.alias)}</div>
-        <div class="hero-tags"><span class="pill-p">Nivel ${PR.NIVEL[v.nivel]}</span><span class="pill-s">${esc(canalTxt(c))}</span></div>
+        <div class="hero-tags"><span class="pill-p">${PR.NIVEL[v.nivel]}</span><span class="pill-s">${esc(canalTxt(c))}</span></div>
       </div>
       <div class="tiles">
         ${tile(pts(v.efectivo) + '<small> h</small>', 'horas efectivas por semana', '', v.extra ? `<em>${pts(v.base)} + ${pts(v.extra)} espera</em>` : '<em>sin espera</em>')}
-        ${tile(hz.mes + '<small>h</small>', 'al mes', '', `<em>${hz.fuera ? 'fuera de la regla: sin horas' : hz.cola ? 'en cola: bolsa agotada' : '≈ ' + hz.sem + ' h/sem'}</em>`)}
+        ${tile(hz.mes + '<small>h</small>', 'al mes', '', `<em>${hz.fuera ? 'no entra: sin horas' : hz.cola ? 'en cola: sin horas' : hz.sem ? 'unas ' + hz.sem + ' h por semana' : 'sin horas por ahora'}</em>`)}
         ${tile(v.barthel == null ? '—' : String(v.barthel), 'Barthel', '', `<em>${esc(PR.nivelBarthel(v.barthel))}</em>`)}
       </div>
 
@@ -288,7 +288,7 @@
     // Primera asignación: el paquete sale de las horas del ciclo y de las preferencias de la solicitud.
     if (!c.paquete) {
       const hz = horasDe(c), pf = c.preferencias || { dias: [0], inicio: '09:00', tareas: [RV.TAREAS[0]] };
-      if (!hz.sem) { toast('Sin horas este ciclo: la bolsa no alcanza'); return; }
+      if (!hz.sem) { toast('Sin horas este ciclo: no alcanzan las horas disponibles'); return; }
       c.paquete = { horas: hz.sem, dias: pf.dias.slice(), inicio: pf.inicio, tareas: pf.tareas.slice() };
       c.paqueteTemporal = true; // se descarta si se cancela la asignación
     }
@@ -392,7 +392,7 @@
       </div>
       <div class="tiles">
         ${tile(`${carga}<small>/${r.horasMax} h</small>`, 'cupo semanal', '', medidor(carga / r.horasMax))}
-        ${tile(String(casos.length), casos.length === 1 ? 'caso activo' : 'casos activos', '', casos.length ? `<em>${casos.map((c) => esc(c.folio)).join(' ')}</em>` : '')}
+        ${tile(String(casos.length), casos.length === 1 ? 'caso activo' : 'casos activos', '', casos.length ? `<em>${casos.map((c) => esc(c.persona.alias)).join(', ')}</em>` : '')}
         ${tile(String(r.tareas.length), 'tareas', '')}
       </div>
       <section class="blk"><h5>Disponibilidad</h5>${semana(r.dias, `<b>${esc(r.desde)}-${esc(r.hasta)}</b>`)}</section>
@@ -633,8 +633,8 @@
    * 26 nov 2026: Ajustes como simulador. Cada palanca muestra su efecto sobre los datos simulados y cada supuesto
    * dice qué tan firme es (por verificar, provisional, ilustrativo, supuesto). Nada de esto cambia config.js. */
   const PRESETS = {
-    bolsaSim: [[130, '130 h'], [260, '260 h · ejemplo'], [520, '520 h'], [CP.presupuesto_horas_mes, CP.presupuesto_horas_mes.toLocaleString('es-MX') + ' h · archivo']],
-    maxKm: [[6, '6 km'], [12, '12 km · base'], [20, '20 km']],
+    bolsaSim: [[130, '130 h'], [260, '260 h · ejemplo'], [520, '520 h'], [CP.presupuesto_horas_mes, CP.presupuesto_horas_mes.toLocaleString('es-MX') + ' h · configuración']],
+    maxKm: [[6, '6 km'], [12, '12 km · por defecto'], [20, '20 km']],
     factorPrest: [[0, 'Sin prestaciones'], [Math.round(legal.FACTOR_291F * 100), `${Math.round(legal.FACTOR_291F * 100)} % · proporcionales 291-F`]],
   };
   /* 26 nov 2026: en lugar de los supuestos, Ajustes reúne lo legal: aviso, convenio, contrato, protección de datos y marco. */
@@ -738,8 +738,8 @@
       <div class="rx-top"><span class="rx-kick">Este mes · simulado</span><span class="aj-tag">${esc(CP.nombre)}</span></div>
       <div class="rx-big"><b>${reciben}</b><span>de ${n} hogares<br>reciben relevo</span></div>
       <div class="rx-bar"><i style="width:${Math.min(100, (100 * plan.usado) / (B || 1)).toFixed(1)}%"></i></div>
-      <p class="aj-hero-sub">${plan.usado.toLocaleString('es-MX')} de ${B.toLocaleString('es-MX')} h de la bolsa asignadas</p>
-      <div class="rx-weeks"><span><i>En cola</i><b>${cola}</b></span><span><i>Sin propuesta</i><b>${cob.n - cob.con}</b></span><span><i>Relevos con cupo</i><b>${certCupo}</b></span><span><i>Costo/mes</i><b>${costo >= 1000 ? '$' + Math.round(costo / 1000) + 'k' : pesos(costo)}</b></span></div>
+      <p class="aj-hero-sub">${plan.usado.toLocaleString('es-MX')} de ${B.toLocaleString('es-MX')} h disponibles ya asignadas</p>
+      <div class="rx-weeks"><span><i>En cola</i><b>${cola}</b></span><span><i>Sin relevo propuesto</i><b>${cob.n - cob.con}</b></span><span><i>Relevos con horas libres</i><b>${certCupo}</b></span><span><i>Costo al mes</i><b>${costo >= 1000 ? '$' + Math.round(costo / 1000) + 'k' : pesos(costo)}</b></span></div>
     </div>`;
 
     // Legal y datos
@@ -923,7 +923,7 @@
       const hMes = est.horas.__nuevo || 0;
       const ch = PR.chequeos(ent, CP);
       const st = estadoSimple(v.nivel, hMes, !hMes && v.nivel === 'dentro');
-      const tec = ui.rol === 'programa' ? `<p class="rx-tec">${v.nivel === 'dentro' ? 'Entra a la bolsa' : 'No entra a la bolsa'} · cuida ${pts(v.base)} h a la semana</p>` : '';
+      const tec = ui.rol === 'programa' ? `<p class="rx-tec">${v.nivel === 'dentro' ? 'Entra al reparto de horas' : 'No entra al reparto de horas'} · cuida ${pts(v.base)} h a la semana</p>` : '';
       const notas = [];
       if (ent.modelo.enfermeria) notas.push(['salud', 'Tareas de salud', 'El relevo no da medicinas ni hace curaciones: te orientamos a enfermería.']);
       if (ch.length) notas.push(['rev', 'Una persona revisará tu caso', ch.map((x) => x.txt).join(' ')]);
@@ -1037,7 +1037,7 @@
     show('casos');
     const v = valDe(caso);
     if (window.Interaccion) Interaccion.confeti();
-    toast(`${caso.folio} · nivel ${PR.NIVEL[v.nivel]}${ch.length ? ' · a revisión humana' : ''}`);
+    toast(`${caso.folio} · ${PR.NIVEL[v.nivel]}${ch.length ? ' · a revisión humana' : ''}`);
   }
   ['input', 'change'].forEach((ev) => $('#form-sol').addEventListener(ev, leerPaso));
   $('#form-sol').addEventListener('submit', (e) => {
@@ -1235,7 +1235,7 @@
     const cuando = c.paquete ? ` ${diasTxt(c.paquete.dias)}, ${evalDe(c).horario}` : '';
     const st = r ? { k: 'ok', kick: 'Con relevo', s: `${r.nombre} te acompaña${cuando}.` } : estadoSimple(v.nivel, hz.mes, hz.cola);
     return `<div class="rx-card${ejemplo ? ' ej' : ''}">
-        <div class="mia-top"><span>${ejemplo ? 'Ejemplo' : 'Tu solicitud'} · ${esc(c.alcaldia)}</span><span class="mono">${esc(c.folio)}</span></div>
+        <div class="mia-top"><span>${ejemplo ? 'Ejemplo' : 'Tu solicitud'} · ${esc(c.alcaldia)}</span>${ejemplo ? '' : `<span class="mono">${esc(c.folio)}</span>`}</div>
         ${heroRes(st, hz.mes, hz.sem, fantasma(r ? 'relevo' : v.nivel, 'blanco'))}
         ${pasosRes(c)}
         ${!ejemplo && enRevision(c) ? '<div class="rx-note rx-rev"><b>En revisión</b><span>Una persona revisará algunas respuestas. Tu lugar no cambia.</span></div>' : ''}
@@ -1546,7 +1546,7 @@
       else if (est === 'en_curso') acc = `<button type="button" class="btn-primary wide" data-action="rv-sali" data-id="${id}">Salí</button>`;
       const lin = v && v.llegada ? `<div class="mi-times"><span><i>Llegada</i><b class="mono">${esc(v.llegada)}</b></span><span><i>Salida</i><b class="mono">${esc(v.salida || '—')}</b></span><span><i>Familia</i><b>${v.disputaFamilia ? 'En revisión' : v.confirmadaFamilia ? 'Confirmó' : 'Sin confirmar'}</b></span></div>` : '';
       return `<article class="mi-vis ${est}"><div class="mi-vis-top"><span class="mi-hora mono">${esc(p.ini)}-${esc(p.fin)}</span><span class="badge v-${est}">${EST_VISITA[est]}</span></div>
-        <b class="mi-vis-quien">${esc(p.caso.persona.alias)}</b><small>${esc(p.caso.alcaldia)} · ${esc(p.caso.folio)}${p.caso.domicilio ? ' · ' + esc(p.caso.domicilio.texto) + ' (ficticio)' : ''}</small>
+        <b class="mi-vis-quien">${esc(p.caso.persona.alias)}</b><small>${esc(p.caso.alcaldia)}${p.caso.domicilio ? ' · ' + esc(p.caso.domicilio.texto) + ' (ficticio)' : ''}</small>
         ${lin}${acc}</article>`;
     };
     return `<section class="pre-card">

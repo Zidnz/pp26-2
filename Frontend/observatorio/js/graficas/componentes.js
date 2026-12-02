@@ -126,9 +126,9 @@
     /* 3 nov 2026: W sigue al ancho de la tarjeta (660 a 980). Las columnas se reparten; el tamaño de letra no crece. */
     W=W||660;var top=46,rowH=66,H=top+rows.length*rowH+8,xN=Math.max(128,Math.round(W*.17)),wN=Math.max(96,Math.round(W*.14)),xF=Math.max(262,Math.round(W*.4)),xV=W-120,paso=Math.max(22,Math.min(46,(xV-30-xF-22)/9));
     var s=svg(W,H,'De cada 10 personas que dicen no haber tenido necesidad, cuántas declaran daño, por horas de cuidado');
-    s+='<text x="0" y="16" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">HORAS</text>';
-    s+='<text x="'+xN+'" y="16" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">DICE «NO TUVE</text><text x="'+xN+'" y="30" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">NECESIDAD»</text>';
-    s+='<text x="'+xF+'" y="16" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">DE CADA 10 QUE LO DICEN, CUÁNTAS DECLARAN DAÑO</text><text x="'+xF+'" y="30" font-size="11.5" fill="'+FAINT+'">a su salud: salud física, cansancio o sueño</text>';
+    s+='<text x="0" y="16" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">Horas</text>';
+    s+='<text x="'+xN+'" y="16" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">Dice «no tuve</text><text x="'+xN+'" y="30" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">necesidad»</text>';
+    s+='<text x="'+xF+'" y="16" font-size="11.5" font-weight="700" fill="#77689d" letter-spacing="0">De cada 10 que lo dicen, cuántas declaran daño</text><text x="'+xF+'" y="30" font-size="11.5" fill="'+FAINT+'">a su salud: salud física, cansancio o sueño</text>';
     s+='<line x1="0" x2="'+W+'" y1="'+(top-6)+'" y2="'+(top-6)+'" stroke="rgba(63,71,96,.15)"/>';
     rows.forEach(function(r,i){var y=top+i*rowH,cy=y+rowH/2;
       s+='<text x="0" y="'+(cy-2)+'" font-size="15" font-weight="700" fill="'+C_INK+'">'+esc(r.lbl)+'</text><text x="0" y="'+(cy+15)+'" font-size="11.5" fill="'+FAINT+'">a la semana</text>';

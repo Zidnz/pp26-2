@@ -1,7 +1,7 @@
 /* Observatorio del Cuidado · css/evidencia-nodos.css (6 nov 2026, versión clara)
    Mapa de nodos de evidencia_modelo.html. Fondo claro, mismo lenguaje que la red de RedCare (nodo, ficha, indicadores).
    Todo va bajo .ev para no tocar el resto del sitio. */
-.ev{--evd:'Manrope','Archivo',system-ui,sans-serif;--evm:'JetBrains Mono',ui-monospace,Consolas,monospace;
+.ev{--evd:'Manrope','Archivo',system-ui,sans-serif;--evm:'Manrope','Archivo',system-ui,sans-serif;
   --tx:#1d2440;--mu:#586080;--ln:rgba(29,36,64,.13);--sf:#fff;--ac:#23806f;
   position:relative;overflow:hidden;border-radius:28px;padding:26px;color:var(--tx);font-family:var(--evd);
   background:radial-gradient(620px 360px at 0% 100%,rgba(125,209,193,.30),transparent 65%),radial-gradient(700px 400px at 100% 8%,rgba(170,149,209,.26),transparent 62%),#f3f1f9;
@@ -9,7 +9,7 @@
 .ev::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23857aa8' stroke-opacity='.30' stroke-width='1.2'%3E%3Cpath d='M40 120L230 40L420 150L640 70L860 190L1100 80'/%3E%3Cpath d='M230 40L300 330L420 150'/%3E%3Cpath d='M300 330L560 450L640 70'/%3E%3Cpath d='M560 450L860 190L980 470L1160 380'/%3E%3Cpath d='M60 560L300 330'/%3E%3Cpath d='M60 560L560 450L760 640'/%3E%3Cpath d='M980 470L760 640'/%3E%3Cpath d='M1100 80L1160 380'/%3E%3C/g%3E%3Cpath d='M420 150L640 70L860 190' fill='none' stroke='%23857aa8' stroke-opacity='.45' stroke-width='1.4' stroke-dasharray='6 7'/%3E%3Cg fill='%23f6f4fb' stroke='%23857aa8' stroke-opacity='.55' stroke-width='1.6'%3E%3Ccircle cx='40' cy='120' r='6'/%3E%3Ccircle cx='230' cy='40' r='6'/%3E%3Ccircle cx='420' cy='150' r='7'/%3E%3Ccircle cx='640' cy='70' r='6'/%3E%3Ccircle cx='860' cy='190' r='7'/%3E%3Ccircle cx='1100' cy='80' r='6'/%3E%3Ccircle cx='300' cy='330' r='7'/%3E%3Ccircle cx='560' cy='450' r='7'/%3E%3Ccircle cx='980' cy='470' r='6'/%3E%3Ccircle cx='1160' cy='380' r='6'/%3E%3Ccircle cx='60' cy='560' r='6'/%3E%3Ccircle cx='760' cy='640' r='7'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
 .ev>*{position:relative}
 .ev *{box-sizing:border-box}
-.ev-kick{font:700 12px var(--evm);letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.ev-kick{font:700 12px var(--evm);letter-spacing:0;text-transform:none;color:var(--ac)}
 .ev-head h3{margin:8px 0 10px;font:800 clamp(22px,2.6vw,32px)/1.15 var(--evd);letter-spacing:-.02em;color:var(--tx)}
 .ev-find,.ev-lectura{margin:0;font-size:15px;line-height:1.55;color:#3a4366}
 .ev-find b,.ev-lectura b{color:var(--tx)}
@@ -19,7 +19,7 @@
 .ev-pill.rojo{border-color:rgba(214,51,90,.5);color:#a3203f;background:rgba(214,51,90,.09)}
 .ev-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 18px}
 .ev-tile{padding:14px 16px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);border-top:3px solid var(--c);box-shadow:0 4px 14px rgba(29,36,64,.05)}
-.ev-tile i{display:block;font:700 12px/1.35 var(--evm);letter-spacing:.07em;text-transform:uppercase;color:var(--mu);font-style:normal}
+.ev-tile i{display:block;font:700 12px/1.35 var(--evm);letter-spacing:0;text-transform:none;color:var(--mu);font-style:normal}
 .ev-tile b{display:block;margin:6px 0 4px;font:800 30px/1.1 var(--evd);letter-spacing:-.02em;color:var(--c)}
 .ev-tile small{display:block;font:500 12px/1.4 var(--evd);color:var(--mu)}
 .ev-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}

@@ -11,7 +11,7 @@
 .rc-card{background:#fff;border:0;border-radius:24px}
 .rc .panel{margin-top:14px;padding:16px}
 .rc-col>.panel:first-child{margin-top:0}
-.rc .eyebrow{font:800 12px/1 var(--mono);letter-spacing:.12em;color:var(--ink);text-transform:uppercase}
+.rc .eyebrow{font:800 12px/1 var(--mono);letter-spacing:0;color:var(--ink);text-transform:none}
 .rc .sub{margin-top:4px;font:400 12px/1.5 var(--sans);color:var(--ink-soft)}
 
 /* Tarjeta del grafo */

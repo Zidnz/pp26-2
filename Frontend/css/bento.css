@@ -636,3 +636,14 @@ input:focus,textarea:focus{box-shadow:inset 0 0 0 2px var(--accent);transform:no
 .tabbtn{border-radius:18px;min-height:52px}
 .toast{bottom:100px}
 @media (max-width:420px){.brandline span,.brandline b::after{display:none}}
+
+/* ===== 2 dic 2026: sin letra monoespaciada ni versalitas con espaciado en toda la app =====
+   Las etiquetas pasan a Manrope en minúsculas, sin tracking; los números conservan ancho fijo con tabular-nums.
+   Solo el cuadro de exportación JSON queda en monoespaciada, porque es código. */
+:root{--mono:'Manrope','Archivo',system-ui,sans-serif}
+.ticker,.eyebrow,legend,.badge,#map .alcname,.relv small,.kvl dt,.estilo-head .chead,.list .ccard .chead,.blk h5,.provisional,.wiz-top .mono,.resnivel span,.mia-top,.intro-nota,.rx-kick,.ej-sep span,.pre-sub,.mi-next i,.cv-sec,.wait,.mapcard .f,.maplegend,.badge.pr,.cfoot .wait,.list .ccard .cfoot .wait,.fld,.btn-primary,.btn-ghost,.btn-alert,.btn-dark,.intro-elige h3,.estilo-head .chead .mono,.mia-top .mono,.rolbar span,.topbar .tag,.brandline{letter-spacing:0;text-transform:none}
+.eyebrow,legend,.kvl dt,.estilo-head .chead,.list .ccard .chead,.blk h5,.provisional,.wiz-top .mono,.resnivel span,.mia-top,.intro-nota,.rx-kick,.ej-sep span,.pre-sub,.mi-next i,.cv-sec,.relv small,.mapcard .f{font-size:11px}
+.badge,.badge.pr{font-size:10.5px}
+.mono,.num,.hora,.kpi b,.tl b,.minis b,.unistats b,.mcgrid b,.fragrow b,.wk-n b,.pq-h b,.kv .mono,.cbig b,.redbar b,.cmprow b{font-variant-numeric:tabular-nums}
+#json-txt{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;letter-spacing:0}
+#caso-list .ccard:nth-child(1) .facts b{color:#fff}   /* 2 dic 2026: el puntaje se perdía (texto oscuro sobre tarjeta oscura) */
